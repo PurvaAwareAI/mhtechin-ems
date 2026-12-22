@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<script>
+    if (sessionStorage.getItem("emsLoggedIn") !== "true") {
+        window.location.replace("login.html");
+    }
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS | Employee Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>EMS</h2>
+                <p>Employee Portal</p>
+            </div>
+        </div>
+
+        <div class="nav-heading">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#projects" class="nav-link" data-page="projects">
+                <span class="nav-icon">▤</span>
+                <span>My Projects</span>
+            </a>
+
+            <a href="#all-tasks" class="nav-link" data-page="all-tasks">
+                <span class="nav-icon">☷</span>
+                <span>All Tasks</span>
+            </a>
+
+            <a href="#my-tasks" class="nav-link" data-page="my-tasks">
+                <span class="nav-icon">✓</span>
+                <span>My Tasks</span>
+            </a>
+
+            <a href="#team" class="nav-link" data-page="team">
+                <span class="nav-icon">♧</span>
+                <span>Team Members</span>
+            </a>
+
+            <a href="#calendar" class="nav-link" data-page="calendar">
+                <span class="nav-icon">▦</span>
+                <span>Calendar</span>
+            </a>
+
+            <a href="#reports" class="nav-link" data-page="reports">
+                <span class="nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="bottom-icon">✦</div>
+            <span>Welcome to your workspace</span>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    ☰
+                </button>
+
+<button id="logoutBtn" class="logout-button" type="button">
+    <span>↪</span> Logout
+</button>
+
+
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p class="topbar-subtitle">Your workspace at a glance</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-date" id="topbarDate"></div>
+
+                <div class="user-profile">
+                    <div class="user-avatar">P</div>
+                    <div class="user-details">
+                        <strong>Purva Aware</strong>
+                        <span>Software Engineer Intern</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="page-content" id="pageContent">
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

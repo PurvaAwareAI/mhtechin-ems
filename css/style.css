@@ -1,0 +1,1088 @@
+
+/* =====================================
+   1. COLOURS AND GLOBAL STYLES
+===================================== */
+
+:root {
+    --primary: #4D9DE0;
+    --primary-dark: #2878C7;
+    --primary-light: #E6F3FF;
+    --blue-soft: #F0F8FF;
+    --sky: #B9DCFF;
+    --background: #F3F9FF;
+    --white: #FFFFFF;
+    --text: #334B64;
+    --muted: #8297AB;
+    --border: #E0EDF8;
+    --success: #20A477;
+    --warning: #E5A43B;
+    --danger: #DF6868;
+
+    --sidebar-width: 255px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+}
+
+button, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =====================================
+   2. MAIN LAYOUT
+===================================== */
+
+.app-container {
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F0F8FF 100%);
+    border-right: 1px solid var(--border);
+    padding: 28px 19px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    min-height: 100vh;
+}
+
+/* =====================================
+   3. BRAND
+===================================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 9px;
+    margin-bottom: 43px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #83C5F7, #4D9DE0);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    font-weight: 800;
+    box-shadow: 0 6px 15px rgba(77, 157, 224, 0.22);
+}
+
+.brand h2 {
+    color: var(--primary-dark);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* =====================================
+   4. SIDEBAR
+===================================== */
+
+.nav-heading {
+    color: #9CB0C3;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 0 12px;
+    margin-bottom: 13px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    color: #71869A;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 11px;
+    transition: 0.2s ease;
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 19px;
+    color: #8BA9C3;
+}
+
+.nav-link:hover {
+    background: #E6F3FF;
+    color: var(--primary-dark);
+    transform: translateX(2px);
+}
+
+.nav-link.active {
+    background: linear-gradient(100deg, #DCEEFF, #EEF7FF);
+    color: var(--primary-dark);
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #4D9DE0;
+}
+
+.nav-link.active .nav-icon {
+    color: var(--primary-dark);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 17px 9px 5px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.bottom-icon {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+    background: #DCEEFF;
+    color: var(--primary-dark);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+}
+
+/* =====================================
+   5. TOPBAR
+===================================== */
+
+.topbar {
+    min-height: 82px;
+    padding: 15px 34px;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.topbar h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #42627F;
+}
+
+.topbar-subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.topbar-date {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 1px solid var(--border);
+    padding-left: 20px;
+}
+
+.user-avatar {
+    width: 41px;
+    height: 41px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #B9DCFF, #78B9EF);
+    color: #236DAF;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.user-details strong {
+    display: block;
+    font-size: 12px;
+}
+
+.user-details span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    color: var(--text);
+    font-size: 22px;
+}
+
+/* =====================================
+   6. PAGE CONTENT
+===================================== */
+
+.page-content {
+    padding: 32px 34px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.page-heading {
+    margin-bottom: 26px;
+}
+
+.page-heading h2 {
+    font-size: 23px;
+    font-weight: 750;
+    color: #42627F;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0 16px;
+}
+
+.section-heading h3 {
+    font-size: 15px;
+}
+
+/* =====================================
+   7. DASHBOARD CARDS
+===================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #FFFFFF, #F5FAFF);
+    border: 1px solid #DFEDFA;
+    border-radius: 17px;
+    padding: 22px;
+    min-height: 150px;
+    box-shadow: 0 5px 18px rgba(88, 147, 195, 0.07);
+    transition: 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(88, 147, 195, 0.14);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: rgba(185, 220, 255, 0.22);
+    right: -35px;
+    top: -35px;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: #DCEEFF;
+    color: #3988CB;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.stat-card.green .stat-icon {
+    background: #DDF7EE;
+    color: #20A477;
+}
+
+.stat-card.orange .stat-icon {
+    background: #FFF1D9;
+    color: #D99326;
+}
+
+.stat-card.purple .stat-icon {
+    background: #EDE7FF;
+    color: #8268C9;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 750;
+    color: #426D92;
+    letter-spacing: -1px;
+    margin-top: 17px;
+}
+
+.stat-description {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* =====================================
+   8. PROJECT CARDS
+===================================== */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.project-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+    box-shadow: 0 5px 18px rgba(88, 147, 195, 0.06);
+    transition: 0.2s ease;
+}
+
+.project-card:hover {
+    border-color: #B9DCFF;
+    transform: translateY(-3px);
+}
+
+.project-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.project-card h3 {
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-top: 19px;
+    margin-bottom: 8px;
+}
+
+.progress-info strong {
+    color: var(--primary-dark);
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #EAF3FC;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #A8D5FA, #4D9DE0);
+    border-radius: 20px;
+}
+
+/* =====================================
+   9. FILTERS
+===================================== */
+
+.filter-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 17px;
+}
+
+.filter-section select,
+.task-status-select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 9px;
+    color: var(--text);
+    outline: none;
+    font-size: 11px;
+}
+
+.filter-section select:focus,
+.task-status-select:focus {
+    border-color: var(--primary);
+}
+
+/* =====================================
+   10. TASK TABLE
+===================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(88, 147, 195, 0.05);
+}
+
+.data-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 16px;
+    color: #7D9BB5;
+    background: #F0F8FF;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.data-table td {
+    padding: 16px;
+    border-top: 1px solid #EDF3F9;
+    font-size: 11px;
+    color: #607B94;
+}
+
+.data-table tbody tr:hover {
+    background: #F7FBFF;
+}
+
+.task-title {
+    color: #42627F;
+    font-weight: 650;
+}
+
+/* =====================================
+   11. STATUS AND PRIORITY
+===================================== */
+
+.status-badge,
+.priority-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.status-completed {
+    color: #16845F;
+    background: #DDF7EE;
+}
+
+.status-in-progress {
+    color: #2878C7;
+    background: #E0F0FF;
+}
+
+.status-pending {
+    color: #B47A1D;
+    background: #FFF2D9;
+}
+
+.priority-high {
+    color: #C65353;
+    background: #FFE6E6;
+}
+
+.priority-medium {
+    color: #B47A1D;
+    background: #FFF2D9;
+}
+
+.priority-low {
+    color: #16845F;
+    background: #DDF7EE;
+}
+
+/* =====================================
+   12. TEAM MEMBERS
+===================================== */
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.team-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px 18px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(88, 147, 195, 0.06);
+    transition: 0.2s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-4px);
+    border-color: #B9DCFF;
+}
+
+.team-avatar {
+    width: 61px;
+    height: 61px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #DCEEFF, #B9DCFF);
+    color: #2878C7;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.team-card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.team-card p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+/* =====================================
+   13. CALENDAR
+===================================== */
+
+.calendar-container {
+    background: white;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(88, 147, 195, 0.05);
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.calendar-header h3 {
+    font-size: 16px;
+    color: #42627F;
+}
+
+.calendar-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.calendar-controls button {
+    border: 1px solid var(--border);
+    background: #F0F8FF;
+    color: var(--primary-dark);
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-weight: 700;
+}
+
+.calendar-controls button:hover {
+    background: #DCEEFF;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekday {
+    text-align: center;
+    padding: 13px 4px;
+    color: #7D9BB5;
+    background: #F0F8FF;
+    font-size: 10px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+}
+
+.calendar-day {
+    min-height: 105px;
+    padding: 9px;
+    border-right: 1px solid #EDF3F9;
+    border-bottom: 1px solid #EDF3F9;
+    font-size: 11px;
+}
+
+.calendar-day.today {
+    background: #F0F8FF;
+}
+
+.calendar-day.today .day-number {
+    background: var(--primary);
+    color: white;
+}
+
+.day-number {
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+
+.calendar-event {
+    display: block;
+    background: #E0F0FF;
+    color: #2878C7;
+    border-left: 3px solid #4D9DE0;
+    padding: 5px;
+    margin-top: 6px;
+    border-radius: 4px;
+    font-size: 9px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   14. REPORTS
+===================================== */
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.report-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+    box-shadow: 0 5px 18px rgba(88, 147, 195, 0.05);
+}
+
+.report-card h3 {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.report-row {
+    margin-bottom: 18px;
+}
+
+.report-row-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.report-row-info span {
+    color: var(--muted);
+}
+
+/* =====================================
+   15. EMPTY MESSAGE
+===================================== */
+
+.empty-message {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+/* =====================================
+   16. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .page-content {
+        padding: 26px 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .topbar {
+        padding: 14px 18px;
+    }
+
+    .topbar-date {
+        display: none;
+    }
+
+    .page-content {
+        padding: 23px 17px;
+    }
+
+    .project-grid,
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-container {
+        padding: 12px;
+        overflow-x: auto;
+    }
+
+    .calendar-grid {
+        min-width: 500px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-details {
+        display: none;
+    }
+
+    .topbar h1 {
+        font-size: 16px;
+    }
+}
+
+/* =====================================
+   UPDATED CARD DESIGN
+   Improved visibility and separation
+===================================== */
+
+/* Dashboard statistic cards */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #CFE5F8;
+    border-radius: 18px;
+    padding: 23px;
+    min-height: 155px;
+
+    box-shadow:
+        0 4px 10px rgba(65, 135, 190, 0.06),
+        0 8px 22px rgba(65, 135, 190, 0.08);
+
+    transition: all 0.25s ease;
+}
+
+/* Soft blue top accent */
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #83C5F7, #4D9DE0);
+}
+
+/* Decorative blue circle */
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: #EDF7FF;
+    right: -35px;
+    top: -38px;
+    z-index: 0;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #91C8F2;
+
+    box-shadow:
+        0 8px 18px rgba(65, 135, 190, 0.10),
+        0 12px 28px rgba(65, 135, 190, 0.12);
+}
+
+.stat-top {
+    position: relative;
+    z-index: 1;
+}
+
+.stat-number {
+    position: relative;
+    z-index: 1;
+    color: #347FB9;
+}
+
+.stat-description {
+    position: relative;
+    z-index: 1;
+    color: #7A91A7;
+}
+
+/* Individual statistic icon backgrounds */
+
+.stat-icon {
+    position: relative;
+    z-index: 1;
+    background: #DCEEFF;
+    color: #2878C7;
+}
+
+.stat-card.green .stat-icon {
+    background: #DDF7EE;
+    color: #20A477;
+}
+
+.stat-card.orange .stat-icon {
+    background: #FFF0D7;
+    color: #D99326;
+}
+
+.stat-card.purple .stat-icon {
+    background: #EEE9FF;
+    color: #8268C9;
+}
+
+/* Project cards */
+
+.project-card {
+    background: #FFFFFF;
+    border: 1px solid #CFE5F8;
+    border-radius: 17px;
+
+    box-shadow: 0 6px 18px rgba(65, 135, 190, 0.07);
+
+    transition: all 0.25s ease;
+}
+
+.project-card:hover {
+    border-color: #91C8F2;
+    box-shadow: 0 10px 24px rgba(65, 135, 190, 0.13);
+    transform: translateY(-4px);
+}
+
+/* Team member cards */
+
+.team-card {
+    background: #FFFFFF;
+    border: 1px solid #CFE5F8;
+    border-radius: 17px;
+
+    box-shadow: 0 6px 18px rgba(65, 135, 190, 0.07);
+
+    transition: all 0.25s ease;
+}
+
+.team-card:hover {
+    border-color: #91C8F2;
+    box-shadow: 0 10px 24px rgba(65, 135, 190, 0.13);
+    transform: translateY(-4px);
+}
+
+/* Reports cards */
+
+.report-card {
+    background: #FFFFFF;
+    border: 1px solid #CFE5F8;
+    border-radius: 17px;
+
+    box-shadow: 0 6px 18px rgba(65, 135, 190, 0.07);
+
+    transition: all 0.25s ease;
+}
+
+.report-card:hover {
+    border-color: #B5D9F5;
+    box-shadow: 0 9px 22px rgba(65, 135, 190, 0.10);
+}
+
+/* Calendar container */
+
+.calendar-container {
+    background: #FFFFFF;
+    border: 1px solid #CFE5F8;
+    border-radius: 17px;
+    box-shadow: 0 6px 18px rgba(65, 135, 190, 0.07);
+}
+
+/* Task table container */
+
+.table-container {
+    background: #FFFFFF;
+    border: 1px solid #CFE5F8;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(65, 135, 190, 0.07);
+}
+
+/* Stronger table header contrast */
+
+.data-table th {
+    background: #EAF5FF;
+    color: #527D9F;
+}
+
+/* Slightly stronger progress background */
+
+.progress-track {
+    background: #DDECF9;
+}
+
+/* More visible filter dropdown */
+
+.filter-section select,
+.task-status-select {
+    border: 1px solid #C6DFF2;
+    background: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(65, 135, 190, 0.04);
+}
+
+.filter-section select:focus,
+.task-status-select:focus {
+    border-color: #4D9DE0;
+    box-shadow: 0 0 0 3px rgba(77, 157, 224, 0.12);
+    outline: none;
+}
+
+/* Logout button */
+
+.logout-button {
+    border: 1px solid #CFE5F8;
+    background: #FFFFFF;
+    color: #398CCB;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.logout-button:hover {
+    background: #EAF5FF;
+    border-color: #91C8F2;
+}
